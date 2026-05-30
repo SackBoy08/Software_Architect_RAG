@@ -1,0 +1,47 @@
+<SystemArchitecture>
+
+    <Service name="auth_service.py">
+        <CommunicatesWith>
+            login_api.py
+        </CommunicatesWith>
+
+        <UsesTable>
+            clientes
+        </UsesTable>
+
+        <Generates>
+            JWT
+        </Generates>
+    </Service>
+
+    <Service name="payment_service.py">
+        <CommunicatesWith>
+            billing_api.py
+        </CommunicatesWith>
+
+        <Action>
+            Procesa pagos
+        </Action>
+    </Service>
+
+    <Service name="inventory_service.py">
+
+        <CommunicatesWith>
+            warehouse_api.py
+        </CommunicatesWith>
+
+        <CommunicatesWith>
+            notification_service.py
+        </CommunicatesWith>
+
+        <Action>
+            Consulta stock
+        </Action>
+
+        <Action>
+            Envía alertas cuando el stock llega a cero
+        </Action>
+
+    </Service>
+
+</SystemArchitecture>

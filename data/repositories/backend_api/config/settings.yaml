@@ -1,0 +1,5 @@
+database:
+  table: clientes
+
+authentication:
+  field: customer_id
